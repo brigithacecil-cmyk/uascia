@@ -1,0 +1,1220 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Palu | Wisata Kota Palu</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5faff;
+    color: #18344b;
+}
+
+:root {
+    --blue: #087eb5;
+    --dark: #075477;
+    --light: #e8f6ff;
+    --white: #ffffff;
+    --text: #52697b;
+}
+
+section {
+    padding: 85px 8%;
+    scroll-margin-top: 75px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* NAVBAR */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.96);
+    padding: 16px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.logo span {
+    color: #f0a83c;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #27475d;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    color: var(--blue);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 27px;
+    background: none;
+    border: none;
+    color: var(--dark);
+    cursor: pointer;
+}
+
+/* HOME */
+
+#home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(rgba(2,36,60,0.57),rgba(2,36,60,0.55)),
+    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85');
+    background-size: cover;
+    background-position: center;
+    padding-top: 120px;
+}
+
+.hero-content {
+    max-width: 720px;
+    color: white;
+}
+
+.hero-content .tag {
+    background: rgba(255,255,255,0.2);
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #ffd16a;
+}
+
+.hero-content p {
+    line-height: 1.9;
+    font-size: 15px;
+    max-width: 580px;
+    margin-bottom: 30px;
+    color: #f0f7ff;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    border: none;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #f0a83c;
+    transform: translateY(-3px);
+}
+
+.btn-light {
+    background: white;
+    color: var(--dark);
+    margin-left: 10px;
+}
+
+/* ABOUT */
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about-text h2 {
+    font-size: 32px;
+    color: var(--dark);
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.feature {
+    background: var(--light);
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* DESTINASI */
+
+#destinasi {
+    background: #eaf6fc;
+}
+
+.search-box {
+    max-width: 550px;
+    margin: 0 auto 25px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #cbdde8;
+    border-radius: 30px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.search-box input:focus {
+    border-color: var(--blue);
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--blue);
+    border-radius: 25px;
+    background: white;
+    color: var(--blue);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--blue);
+    color: white;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.destination-card {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.category-label {
+    display: inline-block;
+    background: #e1f3ff;
+    color: var(--blue);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.card-content h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.card-content p {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.8;
+    min-height: 65px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+.card-actions button,
+.card-actions a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 5px;
+    border-radius: 8px;
+    border: none;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.detail-btn {
+    background: var(--blue);
+    color: white;
+}
+
+.map-btn {
+    background: #e9f5fb;
+    color: var(--dark);
+}
+
+.no-result {
+    text-align: center;
+    padding: 30px;
+    color: var(--text);
+    grid-column: 1 / -1;
+}
+
+/* DETAIL MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    max-width: 520px;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.modal-info {
+    padding: 25px;
+}
+
+.modal-info h2 {
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.modal-info p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.close-modal {
+    float: right;
+    background: #eaf6fc;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* KATEGORI */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.category-card {
+    background: white;
+    padding: 30px 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    background: var(--light);
+}
+
+.category-card .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    font-size: 15px;
+    color: var(--dark);
+    margin-bottom: 7px;
+}
+
+.category-card p {
+    font-size: 11px;
+    color: var(--text);
+}
+
+/* GALERI */
+
+#galeri {
+    background: #eaf6fc;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+}
+
+/* CONTACT */
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-info {
+    background: var(--dark);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+}
+
+.contact-info h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.contact-form {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.contact-form h3 {
+    color: var(--dark);
+    margin-bottom: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #d5e1e8;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* FOOTER */
+
+footer {
+    background: #073b56;
+    color: white;
+    text-align: center;
+    padding: 30px 8%;
+}
+
+footer h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #d1e7f5;
+    line-height: 2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .destination-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .about-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+    }
+
+    .nav-menu.show {
+        display: flex;
+    }
+
+    .nav-menu a {
+        padding: 8px;
+    }
+
+    section {
+        padding: 70px 5%;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .gallery-grid img {
+        height: 160px;
+    }
+
+    .hero-content h1 {
+        font-size: 39px;
+    }
+
+    .section-title h2 {
+        font-size: 26px;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .btn-light {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <a href="#home" class="logo">EXPLORE <span>PALU.</span></a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav class="nav-menu" id="navMenu">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#tentang" onclick="closeMenu()">Tentang</a>
+        <a href="#destinasi" onclick="closeMenu()">Destinasi</a>
+        <a href="#kategori" onclick="closeMenu()">Kategori</a>
+        <a href="#galeri" onclick="closeMenu()">Galeri</a>
+        <a href="#kontak" onclick="closeMenu()">Kontak</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section id="home">
+    <div class="hero-content">
+        <div class="tag">🌊 Explore The Beauty of Central Sulawesi</div>
+
+        <h1>Discover The Beauty of <span>Palu</span></h1>
+
+        <p>
+            Jelajahi keindahan Kota Palu melalui destinasi wisata alam,
+            pantai, budaya, dan sejarah. Temukan pengalaman wisata
+            menarik bersama Explore Palu.
+        </p>
+
+        <a href="#destinasi" class="btn">Jelajahi Wisata →</a>
+        <a href="#tentang" class="btn btn-light">Tentang Kami</a>
+    </div>
+</section>
+
+<!-- TENTANG -->
+
+<section id="tentang">
+    <div class="about-container">
+
+        <div class="about-image">
+            <img
+            src="tugu.jpeg"
+            alt="Pemandangan alam">
+        </div>
+
+        <div class="about-text">
+            <h2>Tentang Explore Palu</h2>
+
+            <p>
+                Explore Palu merupakan website informasi pariwisata
+                yang dibuat untuk memperkenalkan berbagai destinasi
+                menarik di Kota Palu, Sulawesi Tengah.
+            </p>
+
+            <p>
+                Website ini membantu masyarakat dan wisatawan
+                menemukan informasi tempat wisata, melihat foto,
+                mengenal kategori wisata, serta mencari lokasi
+                destinasi dengan lebih mudah.
+            </p>
+
+            <div class="about-features">
+                <div class="feature">🌴 Wisata Alam</div>
+                <div class="feature">🏖️ Wisata Pantai</div>
+                <div class="feature">🏛️ Wisata Budaya</div>
+                <div class="feature">📍 Informasi Lokasi</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DESTINASI -->
+
+<section id="destinasi">
+
+    <div class="section-title">
+        <h2>Destinasi Wisata</h2>
+        <p>Temukan berbagai tempat menarik di Kota Palu dan sekitarnya.</p>
+    </div>
+
+    <div class="search-box">
+        <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Cari nama tempat wisata..."
+        oninput="renderDestinations()">
+    </div>
+
+    <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterCategory('Semua',this)">Semua</button>
+        <button class="filter-btn" onclick="filterCategory('Pantai',this)">Pantai</button>
+        <button class="filter-btn" onclick="filterCategory('Alam',this)">Alam</button>
+        <button class="filter-btn" onclick="filterCategory('Budaya',this)">Budaya</button>
+        <button class="filter-btn" onclick="filterCategory('Sejarah',this)">Sejarah</button>
+    </div>
+
+    <div class="destination-grid" id="destinationGrid"></div>
+
+</section>
+
+<!-- KATEGORI -->
+
+<section id="kategori">
+
+    <div class="section-title">
+        <h2>Kategori Wisata</h2>
+        <p>Pilih jenis wisata sesuai minat perjalananmu.</p>
+    </div>
+
+    <div class="category-grid">
+
+        <div class="category-card" onclick="goToCategory('Pantai')">
+            <div class="icon">🏖️</div>
+            <h3>Wisata Pantai</h3>
+            <p>Menikmati keindahan laut dan pesisir.</p>
+        </div>
+
+        <div class="category-card" onclick="goToCategory('Alam')">
+            <div class="icon">🏞️</div>
+            <h3>Wisata Alam</h3>
+            <p>Menjelajahi keindahan alam dan perbukitan.</p>
+        </div>
+
+        <div class="category-card" onclick="goToCategory('Budaya')">
+            <div class="icon">🏛️</div>
+            <h3>Wisata Budaya</h3>
+            <p>Mengenal tradisi dan budaya lokal.</p>
+        </div>
+
+        <div class="category-card" onclick="goToCategory('Sejarah')">
+            <div class="icon">📜</div>
+            <h3>Wisata Sejarah</h3>
+            <p>Mengenal sejarah dan peninggalan daerah.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALERI -->
+
+<section id="galeri">
+
+    <div class="section-title">
+        <h2>Galeri Explore Palu</h2>
+        <p>Kumpulan keindahan alam dan inspirasi perjalanan.</p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <img src="selena11.jpeg">
+
+        <img src="11.jpeg">
+
+        <img src="12.jpeg">
+
+        <img src="13.jpeg" alt="Laut">
+
+        <img src="14.jpeg">
+
+        <img src="15.jpeg">
+        
+    </div>
+
+</section>
+
+<!-- KONTAK -->
+
+<section id="kontak">
+
+    <div class="section-title">
+        <h2>Hubungi Kami</h2>
+        <p>Kirimkan pertanyaan, kritik, dan saran untuk Explore Palu.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h3>Explore Palu 🌊</h3>
+
+            <p>
+                📍 Kota Palu, Sulawesi Tengah, Indonesia
+            </p>
+
+            <p>
+                🌐 Website informasi pariwisata digital.
+            </p>
+
+            <p>
+                📧 Email: explorepalu@gmail.com
+            </p>
+
+            <p>
+                Mari bersama memperkenalkan keindahan
+                pariwisata Kota Palu kepada masyarakat luas.
+            </p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+
+            <h3>Kirim Pesan</h3>
+
+            <input
+            type="text"
+            id="nama"
+            placeholder="Nama lengkap"
+            required>
+
+            <input
+            type="email"
+            id="email"
+            placeholder="Alamat email"
+            required>
+
+            <textarea
+            id="pesan"
+            placeholder="Tuliskan pesan atau saran..."
+            required></textarea>
+
+            <button type="submit" class="btn">
+                Kirim Pesan →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h3>EXPLORE PALU.</h3>
+
+    <p>
+        Discover The Beauty of Palu, Central Sulawesi.
+    </p>
+
+    <p>
+        © 2026 Explore Palu. All Rights Reserved.
+    </p>
+</footer>
+
+<!-- MODAL DETAIL -->
+
+<div class="modal" id="detailModal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+
+        <img id="modalImage" src="" alt="Foto destinasi">
+
+        <div class="modal-info">
+
+            <button class="close-modal" onclick="closeModal()">✕</button>
+
+            <span class="category-label" id="modalCategory"></span>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+            <a href="#" target="_blank" id="modalMap" class="btn">
+                📍 Lihat Lokasi
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<script>
+
+// DATA DESTINASI WISATA
+
+const destinations = [
+
+{
+    name: "Pantai Talise",
+    category: "Pantai",
+    location: "Palu, Sulawesi Tengah",
+    image: "talise2.jpeg",
+    description: "Pantai Talise merupakan salah satu destinasi wisata pesisir yang terkenal di Kota Palu. Tempat ini menawarkan pemandangan Teluk Palu dan suasana matahari terbenam yang menarik untuk dinikmati.",
+    map: "https://www.google.com/maps/search/?api=1&query=Pantai+Talise+Palu"
+},
+
+{
+    name: "Pantai Taman Ria",
+    category: "Pantai",
+    location: "Lere, Palu",
+    image: "taman ria.jpeg",
+    description: "Pantai Taman Ria merupakan kawasan rekreasi di Kota Palu. Pengunjung dapat menikmati suasana pesisir dan pemandangan laut.",
+    map: "https://www.google.com/maps/search/?api=1&query=Pantai+Taman+Ria+Palu"
+},
+
+{
+    name: "Danau Sibili",
+    category: "Alam",
+    location: "Pantoloan, Palu",
+    image: "sibili.jpeg",
+    description: "Danau Sibili merupakan salah satu pilihan wisata alam di kawasan Palu. Tempat ini cocok untuk menikmati suasana alam dan pemandangan sekitar danau.",
+    map: "https://www.google.com/maps/search/?api=1&query=Danau+Sibili+Palu"
+},
+
+{
+    name: "Bukit Salena",
+    category: "Alam",
+    location: "Buluri, Palu",
+    image: "salena.jpeg",
+    description: "Bukit Salena menawarkan suasana alam perbukitan dan pemandangan yang menarik. Kawasan ini berpotensi menjadi pilihan wisata alam dan aktivitas luar ruangan.",
+    map: "https://www.google.com/maps/search/?api=1&query=Bukit+Salena+Palu"
+},
+
+{
+    name: "Sou Raja (Banua Oge)",
+    category: "Budaya",
+    location: "Lere, Palu",
+    image: "souraja.jpeg",
+    description: "Sou Raja atau Banua Oge merupakan rumah tradisional masyarakat Kaili yang memiliki nilai sejarah dan budaya. Destinasi ini dapat menjadi tempat untuk mengenal warisan budaya lokal.",
+    map: "https://www.google.com/maps/search/?api=1&query=Sou+Raja+Palu"
+},
+
+{
+    name: "Monumen Nosarara Nosabatutu",
+    category: "Sejarah",
+    location: "Palu, Sulawesi Tengah",
+    image: "nusarrara.jpeg",
+    description: "Monumen Nosarara Nosabatutu menjadi simbol persaudaraan dan perdamaian. Tempat ini memiliki nilai sejarah dan pesan persatuan bagi masyarakat Sulawesi Tengah.",
+    map: "https://www.google.com/maps/search/?api=1&query=Monumen+Nosarara+Nosabatutu+Palu"
+},
+
+{
+    name: "Jembatan Palu IV",
+    category: "Sejarah",
+    location: "Teluk Palu, Palu",
+    image: "jembatan.jpeg",
+    description: "Jembatan Palu IV merupakan salah satu ikon Kota Palu yang memiliki nilai penting dalam sejarah kota. Kawasan sekitarnya menjadi bagian dari identitas dan perkembangan Kota Palu.",
+    map: "https://www.google.com/maps/search/?api=1&query=Jembatan+Palu+IV"
+},
+
+{
+    name: "Pantai Dupa",
+    category: "Pantai",
+    location: "Palu, Sulawesi Tengah",
+    image: "dupa.jpeg",
+    description: "Pantai Dupa merupakan salah satu kawasan pesisir yang dapat dijelajahi untuk menikmati suasana laut dan pemandangan sekitar Teluk Palu.",
+    map: "https://www.google.com/maps/search/?api=1&query=Pantai+Dupa+Palu"
+}
+
+];
+
+
+// MENAMPILKAN DESTINASI
+
+let selectedCategory = "Semua";
+
+function renderDestinations() {
+
+    const grid = document.getElementById("destinationGrid");
+
+    const keyword = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const filtered = destinations.filter(item => {
+
+        const matchName =
+            item.name.toLowerCase().includes(keyword);
+
+        const matchCategory =
+            selectedCategory === "Semua" ||
+            item.category === selectedCategory;
+
+        return matchName && matchCategory;
+
+    });
+
+    grid.innerHTML = "";
+
+    if (filtered.length === 0) {
+
+        grid.innerHTML = `
+            <div class="no-result">
+                <h3>Destinasi tidak ditemukan 😔</h3>
+                <p>Coba gunakan kata kunci lainnya.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    filtered.forEach((item) => {
+
+        const originalIndex = destinations.indexOf(item);
+
+        grid.innerHTML += `
+
+            <div class="destination-card">
+
+                <img
+                src="${item.image}"
+                alt="${item.name}"
+                loading="lazy">
+
+                <div class="card-content">
+
+                    <span class="category-label">
+                        ${item.category}
+                    </span>
+
+                    <h3>${item.name}</h3>
+
+                    <p>${item.description}</p>
+
+                    <div class="card-actions">
+
+                        <button
+                        class="detail-btn"
+                        onclick="showDetail(${originalIndex})">
+                            Detail
+                        </button>
+
+                        <a
+                        href="${item.map}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="map-btn">
+                            📍 Lokasi
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+// FILTER KATEGORI
+
+function filterCategory(category, button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    renderDestinations();
+
+}
+
+
+// FILTER DARI MENU KATEGORI
+
+function goToCategory(category) {
+
+    selectedCategory = category;
+
+    document.getElementById("searchInput").value = "";
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+
+        btn.classList.toggle(
+            "active",
+            btn.textContent.trim() === category
+        );
+
+    });
+
+    document.getElementById("destinasi").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    renderDestinations();
+
+}
+
+
+// DETAIL DESTINASI
+
+function showDetail(index) {
+
+    const item = destinations[index];
+
+    document.getElementById("modalImage").src = item.image;
+
+    document.getElementById("modalTitle").textContent = item.name;
+
+    document.getElementById("modalCategory").textContent = item.category;
+
+    document.getElementById("modalDescription").textContent =
+        item.description + " Lokasi: " + item.location + ".";
+
+    document.getElementById("modalMap").href = item.map;
+
+    document.getElementById("detailModal").style.display = "flex";
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+// TUTUP MODAL
+
+function closeModal() {
+
+    document.getElementById("detailModal").style.display = "none";
+
+    document.body.style.overflow = "auto";
+
+}
+
+function closeModalOutside(event) {
+
+    if (event.target.id === "detailModal") {
+        closeModal();
+    }
+
+}
+
+
+// MENU RESPONSIVE
+
+function toggleMenu() {
+
+    document.getElementById("navMenu").classList.toggle("show");
+
+}
+
+function closeMenu() {
+
+    document.getElementById("navMenu").classList.remove("show");
+
+}
+
+
+// FORM KONTAK
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const nama = document.getElementById("nama").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+
+    const pesan = document.getElementById("pesan").value.trim();
+
+    if (!nama || !email || !pesan) {
+
+        alert("Mohon lengkapi semua kolom!");
+
+        return;
+
+    }
+
+    alert(
+        "Terima kasih, " + nama +
+        "! Pesan Anda berhasil diproses pada demo Explore Palu."
+    );
+
+    this.reset();
+
+});
+
+
+// MENJALANKAN WEBSITE
+
+renderDestinations();
+
+</script>
+
+</body>
+</html>

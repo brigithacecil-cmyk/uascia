@@ -1,0 +1,46 @@
+
+/* PERBAIKAN TOMBOL DAN NAVIGASI */
+
+html {
+    scroll-behavior: smooth;
+}
+
+header {
+    z-index: 9999;
+}
+
+button,
+a {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.nav-menu a,
+.btn,
+.filter-btn,
+.card-actions button,
+.card-actions a,
+.category-card {
+    position: relative;
+    z-index: 2;
+}
+
+.modal {
+    z-index: 10000;
+}
+
+.modal-content {
+    position: relative;
+    z-index: 10001;
+}
+
+button:hover,
+a:hover {
+    opacity: 0.85;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #f0a83c;
+    outline-offset: 3px;
+}
